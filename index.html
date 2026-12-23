@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Specimen Box</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Specimen Box</h1>
+      <p>
+        If your importer is tested with one record per Stellar operation type, which record shapes has it never seen?
+      </p>
+    </header>
+    <main>
+      <fieldset id="source">
+        <legend>Records from Stellar Testnet</legend>
+        <label><input type="radio" name="source" value="public" checked /> Pinned public page (other people's operations)</label>
+        <label><input type="radio" name="source" value="project" /> This project's own transactions</label>
+      </fieldset>
+      <p id="status" role="status">Loading…</p>
+      <div id="report" hidden>
+        <dl id="stats"></dl>
+        <section aria-labelledby="payments-heading">
+          <h2 id="payments-heading">Payment witnesses</h2>
+          <p id="payments-note"></p>
+          <div id="payments" class="cards"></div>
+        </section>
+        <section aria-labelledby="types-heading">
+          <h2 id="types-heading">Every operation type</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Layout</th>
+                  <th scope="col">Records</th>
+                  <th scope="col">Difference from the type's first layout</th>
+                  <th scope="col">Witness</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <p class="note">
+        A layout is the set of top-level fields on a Horizon operation record. Counts describe the saved records shown
+        here only, not all of Stellar.
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

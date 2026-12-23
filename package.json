@@ -1,0 +1,25 @@
+{
+  "name": "specimen-box",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One witness per observed Stellar operation layout, not just one per operation type.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "cli": "node src/cli.ts",
+    "test": "node --test tests/*.test.ts",
+    "check": "tsc --noEmit && node --test tests/*.test.ts",
+    "build": "tsc --noEmit && vite build",
+    "capture": "node scripts/capture-page.ts",
+    "verify:testnet": "node scripts/verify-testnet-proof.ts",
+    "send:testnet": "node scripts/send-testnet-proof.ts"
+  },
+  "devDependencies": {
+    "@stellar/stellar-sdk": "17.4.0",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.0"
+  }
+}
